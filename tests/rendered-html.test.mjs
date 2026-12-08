@@ -32,7 +32,7 @@ test("server-renders the complete public portal", async () => {
   assert.match(html, /<title>Stickman VSL Director/);
   assert.match(html, /Turn any script into a/);
   assert.match(html, /timed visual storyboard/);
-  assert.match(html, /GPT IMAGE 2 INCLUDED/);
+  assert.match(html, /NANO BANANA 3 DEFAULT/);
   assert.match(html, /EVERY RENDERED SLIDE VERIFIED/);
   assert.match(html, /Overview/);
   assert.match(html, /Compare Styles/);

@@ -37,6 +37,39 @@ CONNECTORS = {
 DEFAULT_WORDS_PER_SLIDE = 13.412
 DEFAULT_WPM = 153.604
 DEFAULT_IMAGE_SECONDS = 5.239
+DEFAULT_MODEL = "nano-banana-3"
+DEFAULT_GENERATION_ROUTE = "genmedia-nano-banana-3"
+
+LEGACY_MODEL_MAP = {
+    "nano-banana-2": "nano-banana-3",
+    "nano-banana-2.1": "nano-banana-3",
+    "fal-ai/nano-banana-2": "google/nano-banana-3",
+    "google/nano-banana-2": "google/nano-banana-3",
+    "google/nano-banana-2.1": "google/nano-banana-3",
+    "nano-banana-2/edit": "google/nano-banana-3/edit",
+    "nano-banana-2.1/edit": "google/nano-banana-3/edit",
+    "fal-ai/nano-banana-2/edit": "google/nano-banana-3/edit",
+    "google/nano-banana-2/edit": "google/nano-banana-3/edit",
+    "google/nano-banana-2.1/edit": "google/nano-banana-3/edit",
+}
+LEGACY_ROUTE_MAP = {
+    "genmedia-nano-banana-2": DEFAULT_GENERATION_ROUTE,
+    "genmedia-nano-banana-2.1": DEFAULT_GENERATION_ROUTE,
+}
+
+
+def normalize_model(model: str | None) -> str:
+    if not model or not model.strip():
+        return DEFAULT_MODEL
+    cleaned = model.strip()
+    return LEGACY_MODEL_MAP.get(cleaned.lower(), cleaned)
+
+
+def normalize_generation_route(route: str | None) -> str:
+    if not route or not route.strip():
+        return DEFAULT_GENERATION_ROUTE
+    cleaned = route.strip()
+    return LEGACY_ROUTE_MAP.get(cleaned.lower(), cleaned)
 
 
 def tokenize(text: str) -> list[dict]:
@@ -161,6 +194,8 @@ def make_plan(
     art_direction_profile: str,
     art_direction_selection_note: str,
 ) -> dict:
+    model = normalize_model(model)
+    generation_route = normalize_generation_route(generation_route)
     tokens = tokenize(text)
     if not tokens:
         raise ValueError("The script has no countable words")
@@ -273,8 +308,8 @@ def main() -> None:
     parser.add_argument("--target-words-per-slide", type=float, default=DEFAULT_WORDS_PER_SLIDE)
     parser.add_argument("--target-slides", type=int)
     parser.add_argument("--timed-words", type=Path)
-    parser.add_argument("--model", default="gpt-image-2")
-    parser.add_argument("--generation-route", default="codex-built-in-image-gen")
+    parser.add_argument("--model", default=DEFAULT_MODEL)
+    parser.add_argument("--generation-route", default=DEFAULT_GENERATION_ROUTE)
     parser.add_argument(
         "--art-direction-profile",
         required=True,
@@ -284,6 +319,8 @@ def main() -> None:
     args = parser.parse_args()
 
     text = args.script.read_text(encoding="utf-8-sig").strip()
+    model = normalize_model(model)
+    generation_route = normalize_generation_route(generation_route)
     tokens = tokenize(text)
     timed_words = load_timed_words(args.timed_words, len(tokens))
     plan = make_plan(

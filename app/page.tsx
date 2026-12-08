@@ -52,8 +52,8 @@ const workflow = [
   },
   {
     number: "05",
-    title: "Direct GPT Image 2",
-    copy: "Generate through the Codex subscription by default, keeping character, line, palette, and composition consistent.",
+    title: "Direct Nano Banana 3",
+    copy: "Generate through GenMedia with Google Nano Banana 3 by default, keeping character, line, palette, and composition consistent.",
   },
   {
     number: "06",
@@ -212,7 +212,7 @@ export default function Home() {
     <main>
       <div className="announcement">
         <span>OPEN-SOURCE CODEX SKILL</span>
-        <span>GPT IMAGE 2 INCLUDED · EVERY RENDERED SLIDE VERIFIED</span>
+        <span>NANO BANANA 3 DEFAULT · EVERY RENDERED SLIDE VERIFIED</span>
       </div>
 
       <header className="site-header">
@@ -502,7 +502,7 @@ export default function Home() {
                 <div className="panel-intro">
                   <p className="panel-kicker">READY TO USE</p>
                   <h3>Install once. Direct any VSL.</h3>
-                  <p>GPT Image 2 through Codex is the default renderer. Optional Gen Media routes can be selected when you specifically want another model.</p>
+                  <p>Google Nano Banana 3 through GenMedia is the default renderer. Optional alternate routes (GPT Image 2 via Codex, SeedDream 5.0, FLUX) can be selected when you specifically want another model.</p>
                 </div>
                 <div className="install-grid">
                   <section>
@@ -518,15 +518,15 @@ export default function Home() {
                     <blockquote>
                       Use $stickman-vsl-director on this script. Create a timed slide
                       manifest, quote the exact voiceover for every image, and render
-                      with GPT Image 2 through my Codex subscription. Verify every
+                      with Google Nano Banana 3 through GenMedia. Verify every
                       approved slide in the final CFR video.
                     </blockquote>
                   </section>
                 </div>
                 <div className="model-route">
                   <span className="default-badge">DEFAULT</span>
-                  <strong>Codex subscription → GPT Image 2</strong>
-                  <span>Optional: Nano Banana 2, SeedDream 5.0, and other Gen Media models</span>
+                  <strong>GenMedia → Google Nano Banana 3</strong>
+                  <span>Optional: GPT Image 2 (Codex), SeedDream 5.0, FLUX, and other GenMedia models</span>
                 </div>
                 <div className="repo-links">
                   <a href={GITHUB_URL} target="_blank" rel="noreferrer">Dedicated repository <span>↗</span></a>
