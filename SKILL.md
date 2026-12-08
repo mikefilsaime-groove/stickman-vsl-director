@@ -1,6 +1,6 @@
 ---
 name: stickman-vsl-director
-description: Turn any video sales letter, narration, script, transcript, or voiceover into a timed slide-by-slide stickman explainer with a required choice between Simple & Cute and Full-Color & Expressive art direction. Use for VSL image planning, “voiceover reads on this image” manifests, facial-expression direction, 2×2 grids, comparison panels, timelines, infographic concepts, Codex subscription image generation with GPT Image 2 by default, optional GenMedia generation with Nano Banana 2/Pro, SeedDream 5.0, or another chosen model, and frame-verified constant-frame-rate video rendering synchronized to audio.
+description: Turn any video sales letter, narration, script, transcript, or voiceover into a timed slide-by-slide stickman explainer with a required choice between Simple & Cute and Full-Color & Expressive art direction. Use for VSL image planning, “voiceover reads on this image” manifests, facial-expression direction, 2×2 grids, comparison panels, timelines, infographic concepts, Google Nano Banana 3 image generation through GenMedia (`google/nano-banana-3` and `google/nano-banana-3/edit`) by default, optional alternate models (GPT Image 2 via Codex, SeedDream 5.0, FLUX, or another chosen model), and frame-verified constant-frame-rate video rendering synchronized to audio.
 ---
 
 # Stickman VSL Director
@@ -59,7 +59,7 @@ Default to:
 - one image per 13.412 words;
 - one image every 5.239 seconds;
 - 11.453 images per minute;
-- GPT Image 2 through Codex's built-in `image_gen` subscription route.
+- Google Nano Banana 3 (`google/nano-banana-3` for text-to-image and `google/nano-banana-3/edit` for style-anchor/reference-conditioned edits) through the local GenMedia CLI (`genmedia-nano-banana-3`).
 
 ## Build the timing skeleton
 
@@ -72,8 +72,8 @@ python3 scripts/plan_slides.py \
   --title "Project title" \
   --art-direction-profile "simple-cute" \
   --art-direction-selection-note "User selected Option 1 — Simple & Cute." \
-  --model "gpt-image-2" \
-  --generation-route "codex-built-in-image-gen"
+  --model "nano-banana-3" \
+  --generation-route "genmedia-nano-banana-3"
 ```
 
 Pass `--duration SECONDS` when the user supplies a target length. Pass `--target-slides N` only when the user explicitly specifies an image count.
@@ -135,21 +135,27 @@ Label the anchor with the selected profile internally and reject it if character
 
 Generate three proof slides: a single scene, a 2×2 grid, and a diagram/timeline. Obtain approval before a large paid batch unless the user explicitly directs generation without a proof gate.
 
-## Generate through Codex by default
+## Generate through GenMedia with Google Nano Banana 3 by default
 
-Use the built-in `image_gen` tool for GPT Image 2. This is the preferred subscription path and does not require `OPENAI_API_KEY`. For batches, issue one built-in generation call per slide; do not switch to the API/CLI merely because there are many slides.
+Use the local GenMedia CLI with **Google Nano Banana 3** by default:
 
-Save each selected project image into the project `images/` folder as the stable manifest filename. Do not leave a project image only in Codex's generated-images location. Inspect the style anchor before using it as a reference and reuse it on conditioned generations when supported.
+- Text-to-image (initial style anchor or unconditioned slides): `google/nano-banana-3`
+- Image edit / style-anchor conditioned slides (multi-reference): `google/nano-banana-3/edit`
+- Keep `limit_generations: true` (the default), `aspect_ratio: "16:9"`, `resolution: "1K"` (or `"2K"` when extra sharpness is needed; `4K`/`8K` cost more), and `output_format: "png"`.
+- Measured Fal costs (Dec 8, 2026): `1K` text-to-image ~$0.045–$0.051, `2K` ~$0.070, `1K` edit ~$0.048.
 
-If the built-in tool is unavailable or fails, report that blocker. Do not silently switch to a paid API, GPT Image 1, or GenMedia.
+Save each selected project image into the project `images/` folder as the stable manifest filename. Inspect the style anchor before using it as a reference and reuse it via `google/nano-banana-3/edit` (`image_urls`) across the batch so characters, line weight, and palette stay locked. Generate in small batches, then validate before continuing. Never expose GenMedia credentials.
 
-## Use GenMedia only for an alternate provider
+If GenMedia is unavailable or unconfigured, report that blocker rather than silently switching models.
 
-Use the local GenMedia CLI. Resolve aliases with `genmedia models` and inspect unfamiliar endpoints with `genmedia schema` before running them. Never expose GenMedia credentials.
+## Optional alternate models
 
-Use GenMedia only when the user chooses Nano Banana, SeedDream, GPT Image 1, or another GenMedia/fal model. Keep one model for the project whenever possible. Reuse the approved style anchor as a reference input when the endpoint supports image conditioning. Generate in small batches, then validate before continuing.
+All other providers remain selectable when the user explicitly requests one:
 
-Use Nano Banana 2 when the user explicitly prefers it or its reference-editing behavior is advantageous. Consider Nano Banana Pro or SeedDream 5.0 for dense grids or typography-heavy slides, but avoid cross-model drift.
+- **GPT Image 2 via Codex (`codex-built-in-image-gen`):** use Codex's built-in `image_gen` tool (one call per slide, saving each image into `images/`).
+- **SeedDream 5.0 Pro, FLUX, Nano Banana Pro, GPT Image 1, or other GenMedia/fal models:** resolve aliases with `genmedia models` and inspect unfamiliar endpoints with `genmedia schema` before running them.
+
+Nano Banana 2 and Nano Banana 2.1 are retired; any legacy manifest or CLI override referencing them maps transparently to Nano Banana 3 (`google/nano-banana-3` / `google/nano-banana-3/edit`). Keep one model for the project whenever possible to avoid cross-model style drift.
 
 ## Validate every result
 

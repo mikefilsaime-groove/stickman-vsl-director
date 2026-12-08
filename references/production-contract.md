@@ -71,39 +71,45 @@ After `scripts/plan_slides.py` creates timing beats, fill every placeholder befo
 
 Do not allow `TBD`, `null`, or vague concepts such as “show what the narration says” in a generation-ready manifest.
 
-## Default image route: Codex GPT Image 2
+## Default image route: Google Nano Banana 3 via GenMedia
 
-Use Codex's built-in `image_gen` tool by default. It uses GPT Image 2 through the user's Codex subscription and does not require `OPENAI_API_KEY`.
+Use **Google Nano Banana 3** through the local GenMedia CLI by default:
 
-- Generate one asset per built-in call, including for batches.
-- Generate the project style anchor first and reuse it as a reference where supported.
-- Move or copy every selected image into the project `images/` folder under its manifest filename.
-- Do not leave a project-bound image only under Codex's generated-images directory.
-- If the built-in tool is unavailable, stop and report the blocker. Do not silently downgrade to GPT Image 1, the API/CLI, or GenMedia.
+- **Text-to-image:** `google/nano-banana-3`
+- **Style-anchor / reference-conditioned edit:** `google/nano-banana-3/edit` (`image_urls` accepts the approved style anchor and routed atlas frames)
+- **Recommended flags:** `--aspect_ratio 16:9 --resolution 1K --output_format png --num_images 1` (keep `limit_generations` set to `true`; `2K`/`4K`/`8K` are supported when needed).
+- **Measured costs (Dec 8, 2026 on Fal):** `1K` text-to-image ~$0.045–$0.051, `2K` ~$0.070, `1K` edit ~$0.048 (`4K`/`8K` cost more).
+
+- Generate the project style anchor first and reuse it via `google/nano-banana-3/edit` for every conditioned slide.
+- Save every selected image into the project `images/` folder under its manifest filename.
+- If GenMedia is unavailable, stop and report the blocker rather than silently switching to another model.
+- Legacy manifests or flags referencing retired Nano Banana 2 / Nano Banana 2.1 IDs transparently map to `nano-banana-3` (`google/nano-banana-3` / `google/nano-banana-3/edit`).
 
 Set manifest values to:
 
 ```json
 {
-  "generation_model": "gpt-image-2",
-  "generation_route": "codex-built-in-image-gen"
+  "generation_model": "nano-banana-3",
+  "generation_route": "genmedia-nano-banana-3"
 }
 ```
 
-## Optional model routing through GenMedia
+## Optional alternate models
 
-Resolve model aliases with `genmedia models` before a paid run because endpoint names can change. These endpoints were active when the skill was created:
+Resolve model aliases with `genmedia models` before a paid run because endpoint names can change. Nano Banana 2 and Nano Banana 2.1 are retired; the following alternate routes remain selectable when explicitly requested:
 
-| User-facing alternate | GenMedia/fal endpoint |
+| User-facing alternate | Route / GenMedia fal endpoint |
 |---|---|
+| GPT Image 2 (Codex built-in) | `codex-built-in-image-gen` (`image_gen`) |
+| GPT Image 2 (Fal / GenMedia) | `openai/gpt-image-2` / `openai/gpt-image-2/edit` |
 | GPT Image 1 | `fal-ai/gpt-image-1/text-to-image` |
-| Nano Banana 2 | `fal-ai/nano-banana-2` |
 | Nano Banana Pro | `fal-ai/nano-banana-pro` |
 | SeedDream 5.0 Pro | `bytedance/seedream/v5/pro/text-to-image` |
+| FLUX (e.g. FLUX 2 Pro) | `fal-ai/flux-2-pro` |
 
 Use this table only when the user selects an alternate provider/model. Keep one model for an entire project when consistency matters.
 
-Prefer Nano Banana Pro or SeedDream 5.0 for unusually dense grids or typography-heavy infographic slides. Mixing models can create style drift, so use a different model only for a failed slide or with user approval.
+Prefer Google Nano Banana 3 by default; consider GPT Image 2, Nano Banana Pro, or SeedDream 5.0 only if the user explicitly requests them for a specific typography-heavy or stylistic need. Mixing models can create style drift, so use a different model only for a failed slide or with user approval.
 
 Before an unfamiliar endpoint, run:
 

@@ -19,7 +19,7 @@ Before art direction begins, the skill requires the user to choose one of two co
 
 The two public example storyboards use the same audio and identical 23-slide timing, so the comparison isolates the art direction rather than the script or pacing.
 
-The default image-generation route is **GPT Image 2 through the Codex subscription**. Gen Media is optional when you deliberately want a different model such as Nano Banana 2 or SeedDream 5.0.
+The default image-generation route is **Google Nano Banana 3 through GenMedia** (`google/nano-banana-3` for text-to-image and `google/nano-banana-3/edit` for style-anchor edits; ~$0.045–$0.051 at 1K, ~$0.070 at 2K, measured Dec 8, 2026). Optional alternate routes include **GPT Image 2 via Codex**, **SeedDream 5.0**, **FLUX**, and other GenMedia models. Nano Banana 2 / 2.1 are retired.
 
 The skill produces:
 
@@ -110,8 +110,8 @@ Invoke the skill with a script or transcript:
 
 ```text
 Use $stickman-vsl-director on this script. Create a timed slide manifest,
-quote the exact voiceover for every image, and render with GPT Image 2
-through my Codex subscription. Ask me to choose the visual direction first.
+quote the exact voiceover for every image, and generate with Google Nano
+Banana 3 through GenMedia. Ask me to choose the visual direction first.
 ```
 
 You can also request planning only:
@@ -152,8 +152,9 @@ The repository also contains the source for the public tabbed portal in `app/`.
 
 | Route | Use |
 | --- | --- |
-| GPT Image 2 via Codex | Default. Uses the image generation included with the Codex subscription. |
-| Gen Media | Optional. Use when a named external model or specialized capability is requested. |
+| Google Nano Banana 3 via GenMedia | Default (`google/nano-banana-3` and `google/nano-banana-3/edit`). Consistent style-anchor conditioning at ~$0.05 (1K) / ~$0.07 (2K). |
+| GPT Image 2 via Codex | Optional. Uses the image generation included with the Codex subscription. |
+| Other GenMedia models (SeedDream 5.0, FLUX, etc.) | Optional. Use when a named external model or specialized capability is requested. |
 | Planning only | Produces the complete manifest without generating images. |
 
 Approved slideshow production always uses the bundled frame-counted CFR renderer and automatic all-slide verification, regardless of which image-generation route produced the slides.
